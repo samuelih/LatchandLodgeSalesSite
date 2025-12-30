@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --coral: #e07a5f;
+  --coral-dark: #c96b52;
+  --coral-light: #eb9a85;
+  --slate-dark: #2e312f;
+  --slate: #4a4e4c;
+  --slate-light: #a5a497;
+  --sage: #a5a497;
+  --cream: #f4f1de;
+  --cream-light: #faf9f3;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Improve scroll performance */
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  background-color: var(--cream);
+  color: var(--slate-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Improve text rendering */
+  text-rendering: optimizeLegibility;
+  /* Prevent layout shifts */
+  overflow-x: hidden;
+}
+
+/* GPU acceleration for animated elements */
+.gpu-accelerate {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+  color: var(--slate-dark);
+}
+
+/* Selection colors */
+::selection {
+  background-color: var(--coral);
+  color: white;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--slate-light);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--slate);
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-coral to-coral-dark;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg border border-white/50;
+  }
+
+  .glass-dark {
+    @apply bg-slate-dark/80 backdrop-blur-lg border border-white/10;
+  }
+}
+
+/* ===== MICRO-INTERACTIONS ===== */
+
+/* Link underline draw-in effect */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--coral);
+  transition: width 0.3s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Input shake on error */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%, 75% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+
+.input-error {
+  animation: shake 0.4s ease;
+  border-color: #ef4444 !important;
+}
+
+/* Accordion transition */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.accordion-content.open {
+  grid-template-rows: 1fr;
+}
+
+.accordion-content > div {
+  overflow: hidden;
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, var(--cream) 25%, var(--cream-light) 50%, var(--cream) 75%);
+  background-size: 200% 100%;
+  animation: skeleton 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Component classes */
+@layer components {
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-coral text-white rounded-lg font-medium text-sm shadow-sm transition-all duration-200 hover:bg-coral-dark hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-slate-dark text-white rounded-lg font-medium text-sm shadow-sm transition-all duration-200 hover:bg-slate hover:shadow-md;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2.5 px-5 py-2.5 border-2 border-slate-dark/20 text-slate-dark bg-transparent rounded-lg font-medium text-sm transition-all duration-200 hover:border-coral hover:text-coral;
+  }
+
+  .btn-subtle {
+    @apply inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-coral/10 text-coral rounded-lg font-medium text-sm transition-all duration-200 hover:bg-coral/20;
+  }
+
+  .section-padding {
+    @apply py-20 lg:py-28 px-6 lg:px-8;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+
+/* Content visibility for off-screen sections */
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+/* Optimize animations running in background tabs */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-marquee,
+  .animate-float,
+  .animate-pulse-slow {
+    will-change: transform;
+  }
+}
+
+/* Composite layer promotion for smooth animations */
+.promote-layer {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+/* Optimize image rendering */
+img {
+  content-visibility: auto;
+}
+
+/* Optimize large sections that might be off-screen */
+section {
+  contain: layout style;
+}

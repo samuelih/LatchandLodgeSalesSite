@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 45" fill="currentColor">
+  <g transform="translate(2, 10)">
+    <polygon points="0,20 18,0 18,8 24,8 24,14 8,14 8,20" fill="currentColor"/>
+  </g>
+  <text x="30" y="31" font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="currentColor">Expedia</text>
+</svg>
